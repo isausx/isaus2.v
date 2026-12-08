@@ -5,13 +5,14 @@
     let nota3 = Number(document.getElementById("nota3").value);
     let media = (nota1 + nota2 + nota3) / 3;
 
-    let resultado = nome + " | Média: " + media.toFixed(1);
-
+    let situacao = "";
     if (media >= 7) {
-        resultado += " | Aprovado";
+        situacao = "aprovado";
+    } else if (media >= 5) {
+        situacao = "recuperação"
+    } else {
+        situacao = "reprovado";
     }
-
-    document.getElementById("resultado").innerText = resultado;
+    document.getElementById("resultado").innerText =
+    nome + " | media: " +media.toFixed(1) + " | situação: " + situacao;
 }
-
-document.getElementById("btn-calcular").addEventListener("click", calcularNota);
